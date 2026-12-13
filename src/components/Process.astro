@@ -1,0 +1,100 @@
+---
+const steps = [
+  {
+    n: "۰۱",
+    title: "مشاوره و بازدید",
+    text: "شرایط زمین و خواسته‌های شما را می‌بینیم و گزینه‌های ساخت را توضیح می‌دهیم.",
+  },
+  {
+    n: "۰۲",
+    title: "طراحی و برآورد",
+    text: "نقشه‌های معماری و سازه آماده می‌شود و برآورد هزینه و زمان تحویل می‌شود.",
+  },
+  {
+    n: "۰۳",
+    title: "اجرای سازه",
+    text: "گودبرداری، فونداسیون، اسکلت بتنی و سقف با برنامه زمان‌بندی مشخص اجرا می‌شود.",
+  },
+  {
+    n: "۰۴",
+    title: "نظارت و تحویل",
+    text: "پیشرفت و کیفیت به‌صورت مرحله‌ای کنترل می‌شود و پروژه آماده تحویل می‌شود.",
+  },
+];
+---
+
+<section class="section process">
+  <div class="wrap">
+    <div class="head">
+      <div class="head__title">
+        <span class="eyebrow">مراحل کار</span>
+        <h2 class="h2">مسیر پروژه، شفاف و مرحله‌به‌مرحله</h2>
+      </div>
+      <p class="caption head__side">
+        از اولین جلسه تا تحویل کلید، می‌دانید در چه مرحله‌ای هستید.
+      </p>
+    </div>
+
+    <ol class="process__grid">
+      {
+        steps.map((step) => (
+          <li class="step reveal">
+            <span class="step__n ltr" aria-hidden="true">
+              {step.n}
+            </span>
+            <h3 class="h3 step__title">{step.title}</h3>
+            <p class="step__text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .step {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    padding-block-start: 1.25rem;
+    border-top: 1px solid var(--az-line);
+  }
+
+  .step__n {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--az-gold);
+  }
+
+  .step__title {
+    font-size: 1rem;
+  }
+
+  .step__text {
+    font-size: 0.8125rem;
+    line-height: 1.85;
+    color: var(--az-ink-soft);
+  }
+
+  @media (max-width: 860px) {
+    .process__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .process__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

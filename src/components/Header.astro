@@ -19,7 +19,7 @@ const phone = "09121096207";
       </span>
       <span class="brand__text">
         <span class="brand__fa">گروه مهندسی آژند</span>
-        <span class="brand__en">AZHAND ENGINEERING GROUP</span>
+        <span class="brand__en ltr">AZHAND ENGINEERING GROUP</span>
       </span>
     </a>
 
@@ -49,7 +49,12 @@ const phone = "09121096207";
         </svg>
         <span>۰۹۱۲-۱۰۹۶۲۰۷</span>
       </a>
-      <a class="btn btn--primary header__cta" href="#contact">مشاوره پروژه</a>
+      <a class="btn btn--primary header__cta" href="#contact">
+        مشاوره پروژه
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h9M8.5 4 13 8l-4.5 4" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </a>
       <button
         class="header__toggle"
         type="button"
@@ -85,15 +90,16 @@ const phone = "09121096207";
     inset-block-start: 0;
     inset-inline: 0;
     z-index: 50;
-    color: var(--az-on-dark);
-    background: transparent;
+    color: var(--az-ink);
+    background: rgba(245, 243, 238, 0.86);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid transparent;
-    transition: background-color 300ms ease, border-color 300ms ease;
+    transition: background-color 250ms ease, border-color 250ms ease;
   }
 
   .header.is-solid {
-    background: var(--az-green-deep);
-    border-bottom-color: var(--az-line-dark);
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom-color: var(--az-line);
   }
 
   .header__inner {
@@ -109,35 +115,32 @@ const phone = "09121096207";
   .brand {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.7rem;
     flex-shrink: 0;
   }
 
   .brand__mark {
     display: block;
-    height: 2.5rem;
-    color: var(--az-gold);
+    height: 2.35rem;
+    color: var(--az-navy);
   }
 
   .brand__text {
     display: grid;
-    line-height: 1.2;
+    line-height: 1.25;
   }
 
   .brand__fa {
     font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--az-on-dark);
+    font-size: 0.9375rem;
+    font-weight: 700;
   }
 
   .brand__en {
-    font-family: var(--font-latin);
-    font-size: 0.5625rem;
+    font-size: 0.5rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    color: var(--az-on-dark-mute);
-    direction: ltr;
+    letter-spacing: 0.15em;
+    color: var(--az-ink-soft);
   }
 
   /* nav */
@@ -145,14 +148,14 @@ const phone = "09121096207";
   .nav__list {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.9rem;
   }
 
   .nav__link {
     position: relative;
     font-size: 0.9375rem;
     font-weight: 500;
-    color: var(--az-on-dark-mute);
+    color: var(--az-ink-soft);
     padding-block: 0.5rem;
     transition: color 200ms ease;
   }
@@ -170,7 +173,7 @@ const phone = "09121096207";
   }
 
   .nav__link:hover {
-    color: var(--az-on-dark);
+    color: var(--az-ink);
   }
 
   .nav__link:hover::after {
@@ -188,23 +191,23 @@ const phone = "09121096207";
   .header__phone {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    font-size: 0.875rem;
+    gap: 0.4rem;
+    font-size: 0.8125rem;
     font-weight: 500;
-    color: var(--az-on-dark);
+    color: var(--az-ink);
     font-variant-numeric: tabular-nums;
   }
 
   .header__phone-icon {
-    width: 1rem;
-    height: 1rem;
-    color: var(--az-gold);
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--az-green);
   }
 
   .header__cta {
-    min-height: 2.75rem;
-    padding-inline: 1.25rem;
-    font-size: 0.875rem;
+    min-height: 2.7rem;
+    padding-inline: 1.1rem;
+    font-size: 0.8125rem;
   }
 
   /* mobile toggle */
@@ -214,17 +217,17 @@ const phone = "09121096207";
     flex-direction: column;
     justify-content: center;
     gap: 5px;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 2.6rem;
+    height: 2.6rem;
     padding: 0 0.6rem;
-    border: 1px solid var(--az-line-dark);
-    border-radius: 3px;
+    border: 1px solid var(--az-line);
+    border-radius: var(--radius-btn);
   }
 
   .header__toggle span {
     display: block;
     height: 1px;
-    background: var(--az-on-dark);
+    background: var(--az-ink);
     transition: transform 250ms ease, opacity 250ms ease;
   }
 
@@ -243,12 +246,12 @@ const phone = "09121096207";
   /* mobile nav panel */
 
   .mobile-nav {
-    background: var(--az-green-deep);
-    border-top: 1px solid var(--az-line-dark);
+    background: var(--az-white);
+    border-top: 1px solid var(--az-line);
   }
 
   .mobile-nav nav {
-    padding-block: 1rem 1.75rem;
+    padding-block: 0.75rem 1.5rem;
   }
 
   .mobile-nav ul {
@@ -257,17 +260,18 @@ const phone = "09121096207";
 
   .mobile-nav a {
     display: block;
-    padding-block: 0.9rem;
-    border-bottom: 1px solid var(--az-line-dark);
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--az-line);
     font-size: 1rem;
-    color: var(--az-on-dark);
+    color: var(--az-ink);
   }
 
   .mobile-nav__phone {
     display: inline-block;
-    margin-top: 1.25rem;
-    color: var(--az-gold-soft) !important;
+    margin-top: 1rem;
+    color: var(--az-navy) !important;
     border-bottom: 0 !important;
+    font-weight: 600;
   }
 
   @media (max-width: 1080px) {
