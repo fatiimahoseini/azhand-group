@@ -1,0 +1,192 @@
+---
+const stats = [
+  { value: "۱۵+", label: "سال سابقه اجرایی" },
+  { value: "۴۰+", label: "پروژه تحویل‌شده" },
+  { value: "۹۰,۰۰۰", label: "مترمربع ساخت" },
+  { value: "۱۳", label: "شهر و منطقه" },
+];
+
+const systems = [
+  "تیرچه بلوک",
+  "یوبوت",
+  "وافل",
+  "کوبیاکس",
+  "دال بتنی",
+  "سقف کامپوزیت",
+];
+---
+
+<section class="section section--paper2 about" id="about">
+  <div class="about__grid" aria-hidden="true"></div>
+
+  <div class="wrap about__inner">
+    <div class="about__copy reveal">
+      <span class="eyebrow">درباره آژند</span>
+      <h2 class="h2">
+        کار ما با نقشه شروع می‌شود،
+        <br />
+        با سازه تمام می‌شود.
+      </h2>
+
+      <p class="lead about__text">
+        گروه مهندسی آژند با مدیریت مهندس ابراهیمی، در طراحی، نظارت و اجرای پروژه‌های
+        مسکونی فعالیت می‌کند. هر پروژه با بررسی شرایط زمین و طرح سازه‌ای مناسب شروع
+        می‌شود و تا تحویل کلید با یک تیم فنی ثابت ادامه دارد.
+      </p>
+
+      <p class="about__text">
+        تمرکز ما روی اجرای درست اسکلت بتنی و انتخاب سقف مناسب است؛ چون کیفیت همین
+        دو مرحله، عمر ساختمان را تعیین می‌کند.
+      </p>
+
+      <ul class="about__systems">
+        {
+          systems.map((system) => (
+            <li>{system}</li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="about__side reveal">
+      <dl class="stats">
+        {
+          stats.map((stat) => (
+            <div class="stat">
+              <dt>{stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <div class="about__note">
+        <span class="about__note-title">سیستم‌های سقف</span>
+        <p class="caption">
+          انتخاب سیستم سقف بر اساس دهانه، بار و بودجه پروژه انجام می‌شود؛ نه بر اساس
+          عادت.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* light blueprint grid */
+  .about__grid {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to left, rgba(12, 18, 16, 0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(12, 18, 16, 0.06) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(to left, transparent 35%, #000 100%);
+  }
+
+  .about__inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .about__text {
+    margin-block-start: 1.25rem;
+    max-width: 56ch;
+  }
+
+  .about__systems {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 2rem;
+  }
+
+  .about__systems li {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--az-line);
+    border-radius: 999px;
+    font-size: 0.8125rem;
+    color: var(--az-ink-soft);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .about__side {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    margin: 0;
+    border: 1px solid var(--az-line);
+    background: var(--az-white);
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.25rem;
+    padding: 1.5rem 1.25rem;
+    border-inline-start: 1px solid var(--az-line);
+    border-block-start: 1px solid var(--az-line);
+  }
+
+  .stat:nth-child(1),
+  .stat:nth-child(2) {
+    border-block-start: 0;
+  }
+
+  .stat:nth-child(odd) {
+    border-inline-start: 0;
+  }
+
+  .stat dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 2.6vw, 2.125rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--az-green);
+  }
+
+  .stat dt {
+    font-size: 0.8125rem;
+    color: var(--az-ink-soft);
+  }
+
+  .about__note {
+    padding: 1.5rem;
+    background: var(--az-green);
+    color: var(--az-on-dark);
+    border-radius: 2px;
+  }
+
+  .about__note-title {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--az-line-dark);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.9375rem;
+  }
+
+  .about__note .caption {
+    color: var(--az-on-dark-mute);
+  }
+
+  @media (max-width: 960px) {
+    .about__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,187 @@
+---
+const facts = [
+  { value: "۱۵+", label: "سال تجربه اجرا" },
+  { value: "۴۰+", label: "پروژه مسکونی" },
+  { value: "۹۰۰۰۰", label: "مترمربع زیربنا" },
+];
+---
+
+<section class="hero">
+  <div class="hero__media" aria-hidden="true"></div>
+  <div class="hero__shade" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+
+  <div class="hero__inner wrap">
+    <p class="hero__eyebrow">
+      <span class="hero__rule" aria-hidden="true"></span>
+      گروه مهندسی آژند
+    </p>
+
+    <h1 class="hero__title">
+      سازه‌ای که
+      <br />
+      <span class="hero__title-mark">سال‌ها می‌ماند</span>
+    </h1>
+
+    <p class="hero__lead">
+      طراحی، نظارت و اجرای پروژه‌های مسکونی؛ از گودبرداری و اسکلت بتنی تا سقف‌های نوین
+      و تحویل کلید.
+    </p>
+
+    <div class="hero__actions">
+      <a class="btn btn--primary" href="#contact">
+        مشاوره پروژه
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3 8h9M8.5 4 13 8l-4.5 4" stroke="currentColor" stroke-width="1.4" />
+        </svg>
+      </a>
+      <a class="btn btn--ghost" href="#projects">نمونه پروژه‌ها</a>
+    </div>
+
+    <dl class="hero__facts">
+      {
+        facts.map((fact) => (
+          <div class="hero__fact">
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+
+  <p class="hero__en ltr" aria-hidden="true">AZHAND ENGINEERING GROUP</p>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    min-height: 100svh;
+    overflow: hidden;
+    background: var(--az-green-deep);
+    color: var(--az-on-dark);
+    isolation: isolate;
+  }
+
+  /* photo layer: replace /public/images/hero.jpg with your own photo */
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    background-color: var(--az-green-deep);
+    background-image: url("/images/hero.jpg");
+    background-size: cover;
+    background-position: 30% 55%;
+    filter: saturate(0.55) contrast(1.02);
+    transform: scale(1.02);
+    z-index: -2;
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to left, rgba(7, 28, 22, 0.82) 0%, rgba(7, 28, 22, 0.55) 45%, rgba(7, 28, 22, 0.3) 100%),
+      linear-gradient(to top, var(--az-green-deep) 0%, rgba(7, 28, 22, 0) 45%);
+  }
+
+  .hero__inner {
+    position: relative;
+    padding-block: clamp(7rem, 16vh, 11rem) clamp(4.5rem, 10vh, 8rem);
+    max-width: calc(var(--wrap) + 2 * var(--gutter));
+  }
+
+  .hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--az-gold-soft);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero__rule {
+    width: 3rem;
+    height: 1px;
+    background: var(--az-gold);
+  }
+
+  .hero__title {
+    color: var(--az-on-dark);
+    font-size: clamp(2.75rem, 6vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+  }
+
+  .hero__title-mark {
+    color: var(--az-gold-soft);
+  }
+
+  .hero__lead {
+    max-width: 48ch;
+    margin-block: 1.75rem 2.5rem;
+    font-size: clamp(1rem, 1.3vw, 1.125rem);
+    line-height: 1.9;
+    color: var(--az-on-dark-mute);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .hero__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    margin: 0;
+    margin-block-start: clamp(3rem, 7vw, 5rem);
+    padding-block-start: 1.5rem;
+    border-top: 1px solid var(--az-line-dark);
+    max-width: 46rem;
+  }
+
+  .hero__fact {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 0.15rem;
+  }
+
+  .hero__fact dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+    font-weight: 800;
+    color: var(--az-on-dark);
+    line-height: 1.2;
+  }
+
+  .hero__fact dt {
+    font-size: 0.8125rem;
+    color: var(--az-on-dark-mute);
+  }
+
+  .hero__en {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: 1.25rem;
+    transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-size: 0.625rem;
+    letter-spacing: 0.32em;
+    color: rgba(244, 241, 234, 0.45);
+  }
+
+  @media (max-width: 900px) {
+    .hero__en {
+      display: none;
+    }
+  }
+</style>

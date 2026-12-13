@@ -1,0 +1,175 @@
+---
+const services = [
+  {
+    n: "۰۱",
+    title: "طراحی",
+    text: "طراحی معماری و سازه با توجه به شرایط زمین، بودجه و شیوه زندگی کارفرما. از طرح اولیه تا نقشه‌های اجرایی.",
+    items: ["طراحی معماری", "طراحی سازه", "نقشه‌های اجرایی"],
+  },
+  {
+    n: "۰۲",
+    title: "نظارت",
+    text: "کنترل کیفیت اجرا، مصالح و زمان‌بندی در همه مراحل کار. گزارش منظم پیشرفت به کارفرما.",
+    items: ["کنترل کیفیت", "کنترل مصالح", "گزارش پیشرفت"],
+  },
+  {
+    n: "۰۳",
+    title: "اجرا",
+    text: "اجرای کامل پروژه‌های مسکونی با تیم فنی ثابت و هماهنگی کامل با مهندسان ناظر و دستگاه‌های مربوط.",
+    items: ["پروژه‌های مسکونی", "مدیریت پیمان", "تحویل کلید"],
+  },
+  {
+    n: "۰۴",
+    title: "اسکلت بتنی",
+    text: "اجرای اسکلت بتنی و سقف‌های نوین: تیرچه، یوبوت، وافل، کوبیاکس و دیگر سیستم‌های سازه‌ای.",
+    items: ["اسکلت بتنی", "سقف یوبوت و وافل", "کوبیاکس"],
+  },
+];
+---
+
+<section class="section services" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="head__title">
+        <span class="eyebrow">خدمات آژند</span>
+        <h2 class="h2">از گودبرداری تا تحویل کلید</h2>
+      </div>
+      <span class="head__rule" aria-hidden="true"></span>
+      <p class="caption">
+        یک تیم، یک مسئولیت. همه مراحل پروژه زیر نظر گروه مهندسی آژند انجام می‌شود.
+      </p>
+    </div>
+
+    <ul class="services__grid">
+      {
+        services.map((s) => (
+          <li class="card reveal">
+            <span class="card__n">{s.n}</span>
+            <h3 class="h3 card__title">{s.title}</h3>
+            <p class="card__text">{s.text}</p>
+            <ul class="card__list">
+              {s.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    border: 1px solid var(--az-line);
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: 2rem 1.75rem 1.75rem;
+    background: var(--az-white);
+    border-inline-start: 1px solid var(--az-line);
+    transition: background-color 300ms ease;
+  }
+
+  .card:first-child {
+    border-inline-start: 0;
+  }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline: 0;
+    height: 2px;
+    background: var(--az-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 300ms ease;
+  }
+
+  .card:hover {
+    background: var(--az-paper);
+  }
+
+  .card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .card__n {
+    font-family: var(--font-latin);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--az-green-mute);
+  }
+
+  .card__title {
+    color: var(--az-ink);
+  }
+
+  .card__text {
+    font-size: 0.9375rem;
+    line-height: 1.9;
+    color: var(--az-ink-soft);
+  }
+
+  .card__list {
+    display: grid;
+    gap: 0.35rem;
+    margin-block-start: auto;
+    padding-block-start: 1rem;
+    border-top: 1px solid var(--az-line);
+    font-size: 0.8125rem;
+    color: var(--az-ink-soft);
+  }
+
+  .card__list li {
+    position: relative;
+    padding-inline-start: 0.9rem;
+  }
+
+  .card__list li::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: 0;
+    inset-block-start: 0.75em;
+    width: 5px;
+    height: 5px;
+    background: var(--az-gold);
+  }
+
+  @media (max-width: 1024px) {
+    .services__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card:nth-child(3) {
+      border-inline-start: 0;
+    }
+
+    .card:nth-child(n + 3) {
+      border-top: 1px solid var(--az-line);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .card {
+      border-inline-start: 0;
+    }
+
+    .card + .card {
+      border-top: 1px solid var(--az-line);
+    }
+  }
+</style>

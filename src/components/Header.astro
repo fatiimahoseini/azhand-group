@@ -1,0 +1,318 @@
+---
+import Logo from "./Logo.astro";
+
+const nav = [
+  { label: "خدمات", href: "#services" },
+  { label: "پروژه‌ها", href: "#projects" },
+  { label: "درباره آژند", href: "#about" },
+  { label: "تماس", href: "#contact" },
+];
+
+const phone = "09121096207";
+---
+
+<header class="header" id="site-header">
+  <div class="header__inner wrap">
+    <a class="brand" href="/" aria-label="گروه مهندسی آژند — صفحه اصلی">
+      <span class="brand__mark">
+        <Logo />
+      </span>
+      <span class="brand__text">
+        <span class="brand__fa">گروه مهندسی آژند</span>
+        <span class="brand__en">AZHAND ENGINEERING GROUP</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="ناوبری اصلی">
+      <ul class="nav__list">
+        {
+          nav.map((item) => (
+            <li>
+              <a class="nav__link" href={item.href}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="header__phone ltr" href={`tel:+98${phone.slice(1)}`}>
+        <svg class="header__phone-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
+            stroke="currentColor"
+            stroke-width="1.4"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <span>۰۹۱۲-۱۰۹۶۲۰۷</span>
+      </a>
+      <a class="btn btn--primary header__cta" href="#contact">مشاوره پروژه</a>
+      <button
+        class="header__toggle"
+        type="button"
+        aria-label="باز و بستن منو"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-menu-toggle
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <nav class="wrap" aria-label="ناوبری موبایل">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="mobile-nav__phone ltr" href={`tel:+98${phone.slice(1)}`}>0912-1096207</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    color: var(--az-on-dark);
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 300ms ease, border-color 300ms ease;
+  }
+
+  .header.is-solid {
+    background: var(--az-green-deep);
+    border-bottom-color: var(--az-line-dark);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 4.75rem;
+  }
+
+  /* brand */
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .brand__mark {
+    display: block;
+    height: 2.5rem;
+    color: var(--az-gold);
+  }
+
+  .brand__text {
+    display: grid;
+    line-height: 1.2;
+  }
+
+  .brand__fa {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--az-on-dark);
+  }
+
+  .brand__en {
+    font-family: var(--font-latin);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--az-on-dark-mute);
+    direction: ltr;
+  }
+
+  /* nav */
+
+  .nav__list {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .nav__link {
+    position: relative;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--az-on-dark-mute);
+    padding-block: 0.5rem;
+    transition: color 200ms ease;
+  }
+
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--az-gold);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 250ms ease;
+  }
+
+  .nav__link:hover {
+    color: var(--az-on-dark);
+  }
+
+  .nav__link:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* actions */
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .header__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--az-on-dark);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .header__phone-icon {
+    width: 1rem;
+    height: 1rem;
+    color: var(--az-gold);
+  }
+
+  .header__cta {
+    min-height: 2.75rem;
+    padding-inline: 1.25rem;
+    font-size: 0.875rem;
+  }
+
+  /* mobile toggle */
+
+  .header__toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--az-line-dark);
+    border-radius: 3px;
+  }
+
+  .header__toggle span {
+    display: block;
+    height: 1px;
+    background: var(--az-on-dark);
+    transition: transform 250ms ease, opacity 250ms ease;
+  }
+
+  .header__toggle[aria-expanded="true"] span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .header__toggle[aria-expanded="true"] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .header__toggle[aria-expanded="true"] span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* mobile nav panel */
+
+  .mobile-nav {
+    background: var(--az-green-deep);
+    border-top: 1px solid var(--az-line-dark);
+  }
+
+  .mobile-nav nav {
+    padding-block: 1rem 1.75rem;
+  }
+
+  .mobile-nav ul {
+    display: grid;
+  }
+
+  .mobile-nav a {
+    display: block;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--az-line-dark);
+    font-size: 1rem;
+    color: var(--az-on-dark);
+  }
+
+  .mobile-nav__phone {
+    display: inline-block;
+    margin-top: 1.25rem;
+    color: var(--az-gold-soft) !important;
+    border-bottom: 0 !important;
+  }
+
+  @media (max-width: 1080px) {
+    .nav,
+    .header__phone {
+      display: none;
+    }
+
+    .header__toggle {
+      display: flex;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .header__cta {
+      display: none;
+    }
+
+    .brand__en {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const header = document.getElementById("site-header");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const mobileNav = document.querySelector<HTMLElement>("[data-mobile-nav]");
+
+  const onScroll = () => {
+    header?.classList.toggle("is-solid", window.scrollY > 24);
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    if (mobileNav) mobileNav.hidden = open;
+  });
+
+  mobileNav?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      toggle?.setAttribute("aria-expanded", "false");
+      if (mobileNav) mobileNav.hidden = true;
+    });
+  });
+</script>

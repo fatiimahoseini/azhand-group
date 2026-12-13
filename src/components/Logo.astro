@@ -1,0 +1,51 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class:list={["logo", className]}
+  viewBox="0 0 260 220"
+  fill="none"
+  role="img"
+  aria-label="لوگوی گروه مهندسی آژند"
+>
+  <g fill="currentColor">
+    <path d="M52 56 L82 70 V78 L87 81 V90 L82 93 V166 C64 167, 46 168, 28 172 C38 166, 46 162, 52 158 Z" />
+
+    <path d="M92 42 C108 26, 152 26, 168 42 V54 C150 38, 110 38, 92 54 Z" />
+
+    <path d="M92 60 C108 44, 152 44, 168 60 V71 C150 55, 110 55, 92 71 Z" />
+    <path d="M92 77 C108 61, 152 61, 168 77 V88 C150 72, 110 72, 92 88 Z" />
+    <path d="M92 94 C108 78, 152 78, 168 94 V105 C150 89, 110 89, 92 105 Z" />
+    <path d="M92 111 C108 95, 152 95, 168 111 V122 C150 106, 110 106, 92 122 Z" />
+    <path d="M92 128 C108 112, 152 112, 168 128 V139 C150 123, 110 123, 92 139 Z" />
+
+    <path d="M92 145 C108 129, 152 129, 168 145 V155 C150 140, 125 142, 112 158 C104 166, 96 169, 76 170 C84 164, 90 157, 92 145 Z" />
+
+    <path d="M176 74 L206 46 V92 L176 112 Z" />
+    <path d="M176 118 L206 98 V122 L176 140 Z" />
+    <path d="M176 146 L206 128 V164 L176 174 Z" />
+
+    <text
+      x="114"
+      y="188"
+      fill="currentColor"
+      font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif"
+      font-size="25"
+      font-weight="700"
+      letter-spacing="1.2">Azhand</text
+    >
+  </g>
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+</style>

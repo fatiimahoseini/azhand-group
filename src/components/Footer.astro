@@ -1,0 +1,182 @@
+---
+import Logo from "./Logo.astro";
+
+const year = new Date().getFullYear();
+
+const links = [
+  { label: "خدمات", href: "#services" },
+  { label: "پروژه‌ها", href: "#projects" },
+  { label: "درباره آژند", href: "#about" },
+  { label: "تماس", href: "#contact" },
+];
+
+const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
+---
+
+<footer class="footer">
+  <div class="footer__rule" aria-hidden="true"></div>
+
+  <div class="wrap footer__inner">
+    <div class="footer__brand">
+      <span class="footer__mark">
+        <Logo />
+      </span>
+      <span class="footer__name">گروه مهندسی آژند</span>
+      <span class="footer__en ltr">AZHAND ENGINEERING GROUP</span>
+      <p class="footer__tagline">
+        طراحی، نظارت و اجرای پروژه‌های مسکونی. اسکلت بتنی و سقف‌های نوین.
+      </p>
+    </div>
+
+    <nav class="footer__col" aria-label="لینک‌های فوتر">
+      <h3 class="footer__title">صفحه‌ها</h3>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h3 class="footer__title">تماس</h3>
+      <ul class="footer__phones">
+        {
+          phones.map((phone) => (
+            <li>
+              <a class="ltr" href={`tel:+98${phone.replace(/-/g, "").slice(1)}`}>
+                {phone}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="footer__hint">تماس، واتساپ و تلگرام با همین شماره‌ها</p>
+    </div>
+  </div>
+
+  <div class="wrap footer__bottom">
+    <span>© {year} گروه مهندسی آژند — همه حقوق محفوظ است.</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--az-green-deep);
+    color: var(--az-on-dark-mute);
+  }
+
+  .footer__rule {
+    height: 1px;
+    background: var(--az-gold);
+    opacity: 0.6;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 0.6fr 0.8fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .footer__brand {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    justify-items: start;
+  }
+
+  .footer__mark {
+    display: block;
+    height: 3.25rem;
+    margin-bottom: 0.75rem;
+    color: var(--az-gold);
+  }
+
+  .footer__name {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: var(--az-on-dark);
+  }
+
+  .footer__en {
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--az-on-dark-mute);
+  }
+
+  .footer__tagline {
+    margin-block-start: 0.75rem;
+    max-width: 38ch;
+    font-size: 0.875rem;
+    line-height: 1.9;
+  }
+
+  .footer__title {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--az-line-dark);
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--az-on-dark);
+  }
+
+  .footer__col ul {
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+  }
+
+  .footer__col a:hover {
+    color: var(--az-gold-soft);
+  }
+
+  .footer__phones a {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+    color: var(--az-on-dark);
+  }
+
+  .footer__hint {
+    margin-block-start: 0.9rem;
+    font-size: 0.75rem;
+    color: var(--az-on-dark-mute);
+  }
+
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--az-line-dark);
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 860px) {
+    .footer__inner {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer__brand {
+      grid-column: span 2;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .footer__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .footer__brand {
+      grid-column: auto;
+    }
+  }
+</style>
