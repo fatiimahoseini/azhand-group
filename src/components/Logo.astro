@@ -8,8 +8,9 @@ const { class: className } = Astro.props;
 
 <svg
   class:list={["logo", className]}
-  viewBox="0 0 260 220"
+  viewBox="24 26 190 172"
   fill="none"
+  dir="ltr"
   role="img"
   aria-label="لوگوی گروه مهندسی آژند"
 >
@@ -31,13 +32,16 @@ const { class: className } = Astro.props;
     <path d="M176 146 L206 128 V164 L176 174 Z" />
 
     <text
+      class="logo__word"
       x="114"
-      y="188"
+      y="186"
+      text-anchor="start"
+      direction="ltr"
       fill="currentColor"
       font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', system-ui, sans-serif"
-      font-size="25"
+      font-size="23.5"
       font-weight="700"
-      letter-spacing="1.2">Azhand</text
+      letter-spacing="0.8">Azhand</text
     >
   </g>
 </svg>
@@ -47,5 +51,12 @@ const { class: className } = Astro.props;
     display: block;
     height: 100%;
     width: auto;
+    direction: ltr;
+  }
+
+  .logo__word {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-anchor: start;
   }
 </style>

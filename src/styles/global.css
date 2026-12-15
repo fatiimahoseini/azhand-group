@@ -39,8 +39,8 @@
   --font-body: "Vazirmatn", "Segoe UI", system-ui, sans-serif;
   --font-latin: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 
-  --wrap: 1320px;
-  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --wrap: 1400px;
+  --gutter: clamp(0.65rem, 1.15vw, 1.2rem);
   --section-y: clamp(3rem, 5.5vw, 5.5rem);
 }
 
@@ -150,17 +150,26 @@ h1 {
 
 /* Staggered editorial two-line heading (inspired by ОБЛИК) */
 .editorial-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.95rem);
+  font-size: clamp(1.7rem, 2.95vw, 2.75rem);
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 1.34;
   letter-spacing: -0.02em;
   color: var(--az-ink);
 }
 
-.editorial-title__indent {
+.editorial-title>span {
   display: block;
-  padding-inline-start: clamp(1.25rem, 10vw, 8.5rem);
+}
+
+.editorial-title__indent {
+  padding-inline-start: clamp(1rem, 6vw, 5.5rem);
   color: var(--az-ink);
+}
+
+@media (min-width: 768px) {
+  .editorial-title>span {
+    white-space: nowrap;
+  }
 }
 
 .editorial-title__muted {
@@ -233,7 +242,8 @@ h1 {
 }
 
 .head__title {
-  max-width: 38ch;
+  flex: 1 1 26rem;
+  min-width: 0;
 }
 
 .head__side {
