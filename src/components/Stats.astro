@@ -1,3 +1,7 @@
+---
+import { withBase } from "../utils/url";
+---
+
 <section class="section stats-bento" id="about">
   <div class="wrap">
     <div class="stats-bento__head reveal">
@@ -102,7 +106,7 @@
       <!-- Left tile: Architectural facade photo with 90,000+ stat -->
       <a class="bento__photo reveal" href="#projects" aria-label="۹۰,۰۰۰+ مترمربع زیربنا — مشاهده نمونه کارها">
         <img
-          src="/images/project-1.jpg"
+          src={withBase("/images/project-1.jpg")}
           alt="نمای سنگ و بتن پروژه مسکونی اجراشده توسط گروه مهندسی آژند"
           loading="lazy"
           decoding="async"

@@ -1,21 +1,23 @@
 ---
+import { withBase } from "../utils/url";
+
 const systems = [
   {
     title: "سقف وافل و یوبوت",
     note: "دهانه‌های بلند، حذف تیرهای میانی و کاهش وزن سازه",
-    img: "/images/system-waffle.jpeg",
+    img: withBase("/images/system-waffle.jpeg"),
     tag: "وافل · یوبوت",
   },
   {
     title: "سقف کوبیاکس و دال بتنی",
     note: "سبک‌سازی سقف، عملکرد لرزه‌ای بهینه و سرعت اجرا",
-    img: "/images/system-cobiax.jpeg",
+    img: withBase("/images/system-cobiax.jpeg"),
     tag: "کوبیاکس · دال",
   },
   {
     title: "اسکلت بتنی و تیرچه",
     note: "قالب‌بندی دقیق، آرماتوربندی مهندسی و بتن‌ریزی استاندارد",
-    img: "/images/system-uboot.jpeg",
+    img: withBase("/images/system-uboot.jpeg"),
     tag: "اسکلت بتنی",
   },
 ];

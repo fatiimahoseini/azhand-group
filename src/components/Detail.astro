@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../utils/url";
+
 const rows = [
   {
     title: "طراحی و محاسبات سازه",
@@ -73,7 +75,7 @@ const rows = [
 
       <div class="detail__media">
         <img
-          src="/images/detail.jpeg"
+          src={withBase("/images/detail.jpeg")}
           alt="کنترل دقیق درزهای اجرایی و کیفیت نمای بتنی توسط مهندس ناظر آژند"
           loading="lazy"
           decoding="async"

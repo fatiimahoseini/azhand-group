@@ -1,5 +1,6 @@
 ---
 import Logo from "./Logo.astro";
+import { withBase } from "../utils/url";
 
 const nav = [
   { label: "خدمات", href: "#services" },
@@ -15,7 +16,7 @@ const phone = "09121096207";
 <header class="header" id="site-header">
   <div class="wrap">
     <div class="header__bar">
-      <a class="brand" href="/" aria-label="گروه مهندسی آژند — صفحه اصلی">
+      <a class="brand" href={withBase("/")} aria-label="گروه مهندسی آژند — صفحه اصلی">
         <span class="brand__mark">
           <Logo />
         </span>

@@ -1,9 +1,13 @@
+---
+import { withBase } from "../utils/url";
+---
+
 <section class="hero">
   <div class="wrap">
     <div class="hero__card">
       <img
         class="hero__img"
-        src="/images/hero.jpg"
+        src={withBase("/images/hero.jpg")}
         alt="نمای ساختمان مسکونی مدرن گروه مهندسی آژند با ترکیب بتن اکسپوز، چوب و شیشه"
         fetchpriority="high"
         decoding="async"

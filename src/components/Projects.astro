@@ -1,7 +1,9 @@
 ---
+import { withBase } from "../utils/url";
+
 const projects = [
   {
-    img: "/images/project-1.jpg",
+    img: withBase("/images/project-1.jpg"),
     title: "مجتمع مسکونی آویشن",
     place: "تهران، سعادت‌آباد",
     spec: "اسکلت بتنی · سقف یوبوت",
@@ -9,7 +11,7 @@ const projects = [
     year: "۱۴۰۲",
   },
   {
-    img: "/images/project-2.jpg",
+    img: withBase("/images/project-2.jpg"),
     title: "برج مسکونی نیلوفر",
     place: "تهران، ولنجک",
     spec: "طراحی، نظارت و اجرا · سقف دال",
@@ -17,7 +19,7 @@ const projects = [
     year: "۱۴۰۳",
   },
   {
-    img: "/images/project-4.jpg",
+    img: withBase("/images/project-4.jpg"),
     title: "ویلای مدرن ارغوان",
     place: "لواسان",
     spec: "بتن اکسپوز · سقف وافل دهانه‌بلند",
@@ -25,7 +27,7 @@ const projects = [
     year: "۱۴۰۲",
   },
   {
-    img: "/images/project-3.jpg",
+    img: withBase("/images/project-3.jpg"),
     title: "پروژه گودبرداری عظیمیه",
     place: "کرج، عظیمیه",
     spec: "گودبرداری عمیق · سازه نگهبان",
