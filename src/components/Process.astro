@@ -2,97 +2,112 @@
 const steps = [
   {
     n: "۰۱",
-    title: "مشاوره و بازدید",
-    text: "شرایط زمین و خواسته‌های شما را می‌بینیم و گزینه‌های ساخت را توضیح می‌دهیم.",
+    title: "بازدید زمین و امکان‌سنجی",
+    text: "بررسی شرایط زمین، بافت همسایگی و نیازهای کارفرما برای پیشنهاد بهینه‌ترین سیستم سازه و سقف.",
   },
   {
     n: "۰۲",
-    title: "طراحی و برآورد",
-    text: "نقشه‌های معماری و سازه آماده می‌شود و برآورد هزینه و زمان تحویل می‌شود.",
+    title: "طراحی، محاسبات و برآورد",
+    text: "تهیه نقشه‌های معماری و اجرایی سازه همراه با زمان‌بندی شفاف و برآورد دقیق مصالح و هزینه.",
   },
   {
     n: "۰۳",
-    title: "اجرای سازه",
-    text: "گودبرداری، فونداسیون، اسکلت بتنی و سقف با برنامه زمان‌بندی مشخص اجرا می‌شود.",
+    title: "گودبرداری و اجرای اسکلت",
+    text: "اجرای سازه نگهبان، فونداسیون، اسکلت بتنی و سقف‌های نوین با تیم فنی ثابت گروه مهندسی آژند.",
   },
   {
     n: "۰۴",
-    title: "نظارت و تحویل",
-    text: "پیشرفت و کیفیت به‌صورت مرحله‌ای کنترل می‌شود و پروژه آماده تحویل می‌شود.",
+    title: "کنترل کیفیت و تحویل کلید",
+    text: "نظارت مقیم مرحله‌به‌مرحله، مستندسازی فنی و تکمیل پروژه تا مرحله تحویل نهایی به کارفرما.",
   },
 ];
 ---
 
-<section class="section process">
+<section class="section section--tight-top process" id="process">
   <div class="wrap">
-    <div class="head">
-      <div class="head__title">
-        <span class="eyebrow">مراحل کار</span>
-        <h2 class="h2">مسیر پروژه، شفاف و مرحله‌به‌مرحله</h2>
+    <div class="process__panel">
+      <div class="head">
+        <div class="head__title">
+          <span class="eyebrow">فرآیند همکاری</span>
+          <h2 class="h2">مسیر اجرای پروژه، شفاف و مرحله‌به‌مرحله</h2>
+        </div>
+        <p class="caption head__side">
+          از نخستین بازدید تا تحویل کلید، برنامه زمان‌بندی و گزارش پیشرفت هر مرحله
+          در اختیار شماست.
+        </p>
       </div>
-      <p class="caption head__side">
-        از اولین جلسه تا تحویل کلید، می‌دانید در چه مرحله‌ای هستید.
-      </p>
-    </div>
 
-    <ol class="process__grid">
-      {
-        steps.map((step) => (
-          <li class="step reveal">
-            <span class="step__n ltr" aria-hidden="true">
-              {step.n}
-            </span>
-            <h3 class="h3 step__title">{step.title}</h3>
-            <p class="step__text">{step.text}</p>
-          </li>
-        ))
-      }
-    </ol>
+      <ol class="process__grid">
+        {
+          steps.map((step) => (
+            <li class="step reveal">
+              <span class="step__n" aria-hidden="true">
+                {step.n}
+              </span>
+              <h3 class="h3 step__title">{step.title}</h3>
+              <p class="step__text">{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
   </div>
 </section>
 
 <style>
+  .process__panel {
+    padding: clamp(1.75rem, 4vw, 3rem);
+    border-radius: var(--radius-panel);
+    background: var(--az-white);
+    border: 1px solid var(--az-line);
+  }
+
   .process__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: clamp(1.25rem, 3vw, 2.5rem);
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    gap: clamp(1.35rem, 3vw, 2.25rem);
   }
 
   .step {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.55rem;
     align-content: start;
-    padding-block-start: 1.25rem;
+    padding-top: 1.25rem;
     border-top: 1px solid var(--az-line);
+    transition: border-color 250ms ease;
+  }
+
+  .step:hover {
+    border-top-color: var(--az-gold);
   }
 
   .step__n {
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    font-size: 0.875rem;
+    font-weight: 700;
     color: var(--az-gold);
   }
 
   .step__title {
-    font-size: 1rem;
+    font-size: 1.02rem;
   }
 
   .step__text {
-    font-size: 0.8125rem;
+    font-size: 0.83rem;
     line-height: 1.85;
     color: var(--az-ink-soft);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 920px) {
     .process__grid {
       grid-template-columns: 1fr 1fr;
     }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
+    .process__panel {
+      padding: 1.5rem 1.25rem;
+    }
+
     .process__grid {
       grid-template-columns: 1fr;
     }

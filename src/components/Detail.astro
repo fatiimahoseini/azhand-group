@@ -1,53 +1,68 @@
 ---
 const rows = [
   {
-    title: "نقشه اجرایی و برآورد",
-    text: "جزئیات سازه و سقف را پیش از شروع کار مشخص می‌کنیم تا هزینه و زمان روشن باشد.",
+    title: "طراحی و محاسبات سازه",
+    text: "مدل‌سازی دقیق، بهینه‌سازی مصرف میلگرد و بتن و ارائه نقشه‌های اجرایی پیش از شروع کارگاه.",
+    icon: "plan",
   },
   {
-    title: "اجرا با تیم ثابت",
-    text: "قالب‌بندی، آرماتوربندی و بتن‌ریزی با نیروی ثابت و کنترل مرحله‌ای انجام می‌شود.",
+    title: "گودبرداری و اسکلت بتنی",
+    text: "اجرای ایمن سازه نگهبان، فونداسیون، قالب‌بندی و بتن‌ریزی با اکیپ فنی ثابت آژند.",
+    icon: "frame",
   },
   {
-    title: "کنترل کیفیت و تحویل",
-    text: "هر مرحله پیش از پوشیده شدن بررسی می‌شود. تحویل با مستندات و آموزش بهره‌برداری.",
+    title: "نظارت مقیم و کنترل کیفیت",
+    text: "بازرسی مرحله‌به‌مرحله آرماتوربندی، بتن و سقف‌های نوین پیش از پوشیده شدن هر جزئیات.",
+    icon: "engineer",
   },
 ];
 ---
 
-<section class="section detail">
+<section class="section section--tight-top detail">
   <div class="wrap">
     <div class="detail__card">
       <div class="detail__copy reveal">
-        <span class="eyebrow">روش کار</span>
-        <h2 class="h2">دقت در هر جزئیات</h2>
+        <span class="eyebrow">استاندارد اجرایی آژند</span>
+        <h2 class="h2 detail__heading">دقت در هر جزئیات سازه</h2>
         <p class="detail__lead">
-          کیفیت سازه در جزئیاتی تعیین می‌شود که بعد از اتمام کار دیده نمی‌شوند.
-          ما همان‌جا کنترل می‌کنیم.
+          کیفیت واقعی ساختمان در جزئیاتی رقم می‌خورد که پس از نازک‌کاری دیده
+          نمی‌شوند؛ تمرکز اصلی ما کنترل مهندسی دقیق در همان مراحل است.
         </p>
 
         <ul class="detail__rows">
           {
-            rows.map((row, i) => (
+            rows.map((row) => (
               <li class="detail__row">
                 <span class="detail__icon" aria-hidden="true">
-                  {i === 0 ? (
+                  {row.icon === "plan" ? (
                     <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M5 4h9l5 5v11H5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                      <path d="M14 4v5h5M8 13h8M8 17h5" stroke="currentColor" stroke-width="1.4" />
+                      <rect x="4" y="4" width="16" height="16" rx="2.5" stroke="currentColor" stroke-width="1.4" />
+                      <path d="M4 9.5h16M9.5 9.5V20M13 14.5h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
                     </svg>
-                  ) : i === 1 ? (
+                  ) : row.icon === "frame" ? (
                     <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M4 20h16M6 20V9m4 11V9m4 11V9m4 11V9M3 9h18L12 3Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                      <path
+                        d="M3.5 20h17M6 20V7.5h12V20M6 13.5h12M12 7.5V20M9 4h6"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
                     </svg>
                   ) : (
                     <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m5 12 5 5L19 7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                      <path d="M8 10.5a4 4 0 0 1 8 0M6.5 10.5h11M12 6.5v1.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                      <path
+                        d="M9 10.5v1a3 3 0 0 0 6 0v-1M6 19.5c.6-2.7 2.9-4.3 6-4.3s5.4 1.6 6 4.3"
+                        stroke="currentColor"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      />
                     </svg>
                   )}
                 </span>
                 <div class="detail__body">
-                  <span class="detail__title">{row.title}</span>
+                  <h3 class="detail__title">{row.title}</h3>
                   <p class="detail__text">{row.text}</p>
                 </div>
               </li>
@@ -56,13 +71,12 @@ const rows = [
         </ul>
       </div>
 
-      <div class="detail__media reveal">
+      <div class="detail__media">
         <img
           src="/images/detail.jpeg"
-          alt="کنترل اجرای نمای بتنی با دستکش کار توسط تیم آژند"
+          alt="کنترل دقیق درزهای اجرایی و کیفیت نمای بتنی توسط مهندس ناظر آژند"
           loading="lazy"
           decoding="async"
-          onerror="this.style.display='none'"
         />
       </div>
     </div>
@@ -70,70 +84,71 @@ const rows = [
 </section>
 
 <style>
-  .detail {
-    padding-block: 0 var(--section-y);
-  }
-
   .detail__card {
     display: grid;
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: clamp(1.5rem, 4vw, 3.5rem);
-    align-items: center;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
+    grid-template-columns: 1fr 1fr;
     background: var(--az-white);
     border: 1px solid var(--az-line);
-    border-radius: 22px;
+    border-radius: var(--radius-panel);
+    overflow: hidden;
+    box-shadow: 0 16px 40px rgba(14, 31, 28, 0.04);
   }
 
   .detail__copy {
-    padding-block: clamp(1rem, 2vw, 2rem);
-    padding-inline: clamp(0.25rem, 1.5vw, 1rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(1.75rem, 4.2vw, 3.5rem);
+  }
+
+  .detail__heading {
+    margin-bottom: 0.75rem;
   }
 
   .detail__lead {
-    margin-block-start: 1rem;
-    max-width: 40ch;
+    max-width: 44ch;
     font-size: 0.9375rem;
-    line-height: 1.95;
+    line-height: 1.9;
     color: var(--az-ink-soft);
   }
 
   .detail__rows {
-    margin-block-start: 1.75rem;
+    margin-top: 1.85rem;
   }
 
   .detail__row {
     display: flex;
-    gap: 0.9rem;
-    padding-block: 0.9rem;
+    align-items: flex-start;
+    gap: 1rem;
+    padding-block: 1.05rem;
     border-top: 1px solid var(--az-line);
   }
 
   .detail__row:last-child {
-    border-bottom: 1px solid var(--az-line);
+    padding-bottom: 0;
   }
 
   .detail__icon {
     flex-shrink: 0;
     display: grid;
     place-items: center;
-    width: 2.25rem;
-    height: 2.25rem;
+    width: 2.65rem;
+    height: 2.65rem;
     border-radius: 50%;
-    background: var(--az-green-soft);
-    color: var(--az-green);
+    background: var(--az-warm-tint);
+    color: var(--az-obsidian);
   }
 
   .detail__icon svg {
-    width: 1.1rem;
-    height: 1.1rem;
+    width: 1.25rem;
+    height: 1.25rem;
   }
 
   .detail__title {
-    display: block;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    margin-block-end: 0.15rem;
+    font-size: 0.975rem;
+    font-weight: 700;
+    color: var(--az-ink);
+    margin-bottom: 0.2rem;
   }
 
   .detail__text {
@@ -143,26 +158,27 @@ const rows = [
   }
 
   .detail__media {
-    overflow: hidden;
-    border-radius: var(--radius-media);
-    aspect-ratio: 4 / 3.4;
-    background: var(--az-paper-2);
+    position: relative;
+    min-height: 26rem;
+    background: var(--az-obsidian-mid);
   }
 
   .detail__media img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.75);
+    object-position: center 28%;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     .detail__card {
       grid-template-columns: 1fr;
     }
 
     .detail__media {
-      aspect-ratio: 4 / 3;
+      min-height: 19rem;
       order: -1;
     }
   }

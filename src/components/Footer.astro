@@ -1,13 +1,12 @@
 ---
 import Logo from "./Logo.astro";
 
-const year = new Date().getFullYear();
-
 const links = [
-  { label: "خدمات", href: "#services" },
-  { label: "پروژه‌ها", href: "#projects" },
-  { label: "درباره آژند", href: "#about" },
-  { label: "تماس", href: "#contact" },
+  { label: "خدمات مهندسی", href: "#services" },
+  { label: "سیستم‌های سازه و سقف", href: "#systems" },
+  { label: "پروژه‌های شاخص", href: "#projects" },
+  { label: "مراحل همکاری", href: "#process" },
+  { label: "تماس و برآورد", href: "#contact" },
 ];
 
 const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
@@ -22,12 +21,13 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
       <span class="footer__name">گروه مهندسی آژند</span>
       <span class="footer__en ltr">AZHAND ENGINEERING GROUP</span>
       <p class="footer__tagline">
-        طراحی، نظارت و اجرای پروژه‌های مسکونی. اسکلت بتنی و سقف‌های نوین.
+        طراحی، نظارت و اجرای تخصصی پروژه‌های مسکونی؛ گودبرداری، اسکلت بتنی و
+        سقف‌های نوین (تیرچه، یوبوت، وافل، کوبیاکس) با مدیریت مهندس ابراهیمی.
       </p>
     </div>
 
     <nav class="footer__col" aria-label="لینک‌های فوتر">
-      <h3 class="footer__title">صفحه‌ها</h3>
+      <h3 class="footer__title">دسترسی سریع</h3>
       <ul>
         {
           links.map((link) => (
@@ -40,7 +40,7 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
     </nav>
 
     <div class="footer__col">
-      <h3 class="footer__title">تماس</h3>
+      <h3 class="footer__title">ارتباط مستقیم</h3>
       <ul class="footer__phones">
         {
           phones.map((phone) => (
@@ -52,19 +52,21 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
           ))
         }
       </ul>
-      <p class="footer__hint">تماس، واتساپ و تلگرام با همین شماره‌ها</p>
+      <p class="footer__hint">تماس تلفنی، واتساپ و تلگرام فعال روی هر سه خط</p>
     </div>
   </div>
 
   <div class="wrap footer__bottom">
-    <span>© {year} گروه مهندسی آژند — همه حقوق محفوظ است.</span>
+    <span>© ۱۴۰۴ گروه مهندسی آژند — تمامی حقوق محفوظ است.</span>
+    <span class="ltr footer__watermark">AZHAND ENGINEERING GROUP</span>
   </div>
 </footer>
 
 <style>
   .footer {
     position: relative;
-    background: var(--az-navy-deep);
+    margin-top: clamp(1rem, 3vw, 2.5rem);
+    background: var(--az-obsidian-deep);
     color: var(--az-on-dark-mute);
   }
 
@@ -79,7 +81,7 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
 
   .footer__inner {
     display: grid;
-    grid-template-columns: 1.4fr 0.6fr 0.8fr;
+    grid-template-columns: 1.4fr 0.65fr 0.85fr;
     gap: clamp(2rem, 5vw, 4rem);
     padding-block: clamp(3rem, 6vw, 4.5rem);
   }
@@ -93,14 +95,14 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
 
   .footer__mark {
     display: block;
-    height: 3.1rem;
-    margin-bottom: 0.6rem;
+    height: 3.15rem;
+    margin-bottom: 0.5rem;
     color: var(--az-gold-soft);
   }
 
   .footer__name {
     font-family: var(--font-display);
-    font-size: 1.0625rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--az-on-dark);
   }
@@ -113,10 +115,10 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
   }
 
   .footer__tagline {
-    margin-block-start: 0.75rem;
-    max-width: 36ch;
+    margin-top: 0.75rem;
+    max-width: 40ch;
     font-size: 0.8125rem;
-    line-height: 1.9;
+    line-height: 1.95;
   }
 
   .footer__title {
@@ -131,8 +133,12 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
 
   .footer__col ul {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.55rem;
     font-size: 0.875rem;
+  }
+
+  .footer__col a {
+    transition: color 200ms ease;
   }
 
   .footer__col a:hover {
@@ -141,12 +147,12 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
 
   .footer__phones a {
     font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
     color: var(--az-on-dark);
   }
 
   .footer__hint {
-    margin-block-start: 0.85rem;
+    margin-top: 0.9rem;
     font-size: 0.75rem;
     color: var(--az-on-dark-mute);
   }
@@ -154,12 +160,18 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
   .footer__bottom {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    text-align: center;
+    align-items: center;
+    justify-content: space-between;
     gap: 0.75rem;
     padding-block: 1.5rem;
     border-top: 1px solid var(--az-line-dark);
     font-size: 0.75rem;
+  }
+
+  .footer__watermark {
+    font-size: 0.6875rem;
+    letter-spacing: 0.16em;
+    opacity: 0.6;
   }
 
   @media (max-width: 860px) {
@@ -172,13 +184,18 @@ const phones = ["0912-1096207", "0912-3048593", "0936-5240010"];
     }
   }
 
-  @media (max-width: 520px) {
+  @media (max-width: 560px) {
     .footer__inner {
       grid-template-columns: 1fr;
     }
 
     .footer__brand {
       grid-column: auto;
+    }
+
+    .footer__bottom {
+      justify-content: center;
+      text-align: center;
     }
   }
 </style>

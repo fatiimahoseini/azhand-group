@@ -1,46 +1,47 @@
 /* ============================================================
-   Azhand Engineering Group — global styles
-   Neutral architectural canvas + navy dark surfaces.
-   Green and gold are small accents only (see style-guid.md).
+   Azhand Engineering Group — Global Styles
+   Warm Architectural Editorial + Deep Obsidian-Emerald.
    ============================================================ */
 
 :root {
-  /* dark surfaces: navy replaces the old deep green */
-  --az-navy: #101c2e;
-  --az-navy-deep: #0a1220;
-  --az-navy-mid: #1b2a40;
-  --az-navy-soft: #2c3e58;
+  /* dark surfaces — deep obsidian forest-emerald */
+  --az-obsidian: #0e1f1c;
+  --az-obsidian-deep: #081311;
+  --az-obsidian-mid: #162c27;
+  --az-obsidian-soft: #24403a;
 
-  /* accents, used in small doses */
+  /* warm accents — aged brass / bronze & subtle architectural emerald */
   --az-gold: #c6a15b;
-  --az-gold-soft: #e2c68c;
-  --az-green: #2f6b52;
-  --az-green-soft: #e9f0ea;
+  --az-gold-soft: #dec084;
+  --az-emerald: #2b5b4e;
+  --az-warm-tint: #f3efe6;
 
-  /* neutral canvas */
-  --az-paper: #f5f3ee;
-  --az-paper-2: #eae7e0;
+  /* warm travertine & limestone neutral canvas */
+  --az-paper: #f5f2eb;
+  --az-stone: #eae5dc;
   --az-white: #ffffff;
 
-  --az-ink: #15181c;
-  --az-ink-soft: #5c6167;
-  --az-line: #dedad1;
-  --az-line-dark: rgba(255, 255, 255, 0.14);
+  --az-ink: #161817;
+  --az-ink-soft: #5e625f;
+  --az-line: #dfd9ce;
+  --az-line-dark: rgba(255, 255, 255, 0.15);
 
-  --az-on-dark: #f5f2ec;
-  --az-on-dark-mute: #a9b3c1;
+  --az-on-dark: #f6f3ec;
+  --az-on-dark-mute: #a8b3af;
 
-  --radius-card: 18px;
-  --radius-media: 16px;
-  --radius-btn: 8px;
+  --radius-hero: 26px;
+  --radius-panel: 24px;
+  --radius-card: 20px;
+  --radius-media: 18px;
+  --radius-btn: 999px;
 
   --font-display: "Vazirmatn", "Segoe UI", system-ui, sans-serif;
   --font-body: "Vazirmatn", "Segoe UI", system-ui, sans-serif;
   --font-latin: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
 
-  --wrap: 1280px;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
-  --section-y: clamp(3.5rem, 7vw, 7rem);
+  --wrap: 1320px;
+  --gutter: clamp(1rem, 3vw, 2.25rem);
+  --section-y: clamp(3rem, 5.5vw, 5.5rem);
 }
 
 /* ---------- reset ---------- */
@@ -54,7 +55,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5.5rem;
 }
 
 body {
@@ -95,13 +96,15 @@ h3,
 h4,
 p,
 ul,
+ol,
 figure,
 dl,
 dd {
   margin: 0;
 }
 
-ul {
+ul,
+ol {
   padding: 0;
   list-style: none;
 }
@@ -112,11 +115,11 @@ ul {
 }
 
 ::selection {
-  background: var(--az-navy);
+  background: var(--az-obsidian);
   color: var(--az-on-dark);
 }
 
-/* ---------- type ---------- */
+/* ---------- typography ---------- */
 
 h1,
 h2,
@@ -124,38 +127,57 @@ h3,
 h4 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.3;
+  letter-spacing: -0.015em;
+  line-height: 1.28;
   color: var(--az-ink);
 }
 
 h1 {
-  font-size: clamp(2.4rem, 5vw, 4.5rem);
-  line-height: 1.18;
-  letter-spacing: 0;
+  font-size: clamp(2.35rem, 4.8vw, 4.35rem);
+  line-height: 1.22;
 }
 
 .h2 {
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
-  line-height: 1.28;
+  font-size: clamp(1.65rem, 3vw, 2.65rem);
+  line-height: 1.3;
 }
 
 .h3 {
   font-size: 1.125rem;
   font-weight: 700;
-  line-height: 1.6;
+  line-height: 1.55;
+}
+
+/* Staggered editorial two-line heading (inspired by ОБЛИК) */
+.editorial-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--az-ink);
+}
+
+.editorial-title__indent {
+  display: block;
+  padding-inline-start: clamp(1.25rem, 10vw, 8.5rem);
+  color: var(--az-ink);
+}
+
+.editorial-title__muted {
+  font-weight: 400;
+  color: var(--az-ink-soft);
 }
 
 .lead {
-  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  font-size: clamp(0.975rem, 1.15vw, 1.0625rem);
   color: var(--az-ink-soft);
   line-height: 1.95;
-  max-width: 62ch;
+  max-width: 60ch;
 }
 
 .caption {
   font-size: 0.8125rem;
-  line-height: 1.8;
+  line-height: 1.85;
   color: var(--az-ink-soft);
 }
 
@@ -178,106 +200,77 @@ h1 {
   padding-block: var(--section-y);
 }
 
-.section--paper2 {
-  background: var(--az-paper-2);
+.section--tight-top {
+  padding-block-start: clamp(1rem, 2.5vw, 2rem);
 }
 
-.section--flush-top {
-  padding-block-start: 0;
-}
-
-/* light engineering grid, paper sections only */
-.grid-lines {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to left, rgba(21, 24, 28, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(21, 24, 28, 0.05) 1px, transparent 1px);
-  background-size: 96px 96px;
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 70%);
-}
-
-/* ---------- section heading ---------- */
+/* ---------- section headings ---------- */
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
   font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  font-weight: 600;
   color: var(--az-ink-soft);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
 }
 
 .eyebrow::before {
   content: "";
-  width: 1.75rem;
+  width: 1.65rem;
   height: 1px;
   background: var(--az-gold);
 }
 
 .head {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 2rem;
+  gap: 1.5rem 2.5rem;
   flex-wrap: wrap;
-  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
 }
 
 .head__title {
-  max-width: 34ch;
+  max-width: 38ch;
 }
 
 .head__side {
-  max-width: 34ch;
-}
-
-.head--center {
-  display: grid;
-  justify-content: center;
-  justify-items: center;
-  text-align: center;
-}
-
-.head--center .eyebrow::before {
-  display: none;
-}
-
-.head--center .head__title {
   max-width: 36ch;
 }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons & controls ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  min-height: 3rem;
-  padding: 0 1.5rem;
+  gap: 0.6rem;
+  min-height: 2.95rem;
+  padding: 0 1.45rem;
   border-radius: var(--radius-btn);
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 600;
   line-height: 1;
   transition:
-    background-color 250ms ease,
-    color 250ms ease,
-    border-color 250ms ease,
-    transform 250ms ease;
+    background-color 260ms ease,
+    color 260ms ease,
+    border-color 260ms ease,
+    transform 260ms ease,
+    box-shadow 260ms ease;
 }
 
 .btn--primary {
-  background: var(--az-navy);
+  background: var(--az-obsidian);
   color: var(--az-on-dark);
-  border: 1px solid var(--az-navy);
+  border: 1px solid var(--az-obsidian);
 }
 
 .btn--primary:hover {
-  background: var(--az-navy-deep);
+  background: var(--az-obsidian-mid);
+  border-color: var(--az-obsidian-mid);
+  transform: translateY(-1px);
 }
 
 .btn--light {
@@ -287,69 +280,71 @@ h1 {
 }
 
 .btn--light:hover {
-  background: var(--az-paper-2);
+  background: var(--az-warm-tint);
+  transform: translateY(-1px);
 }
 
 .btn--ghost {
-  border: 1px solid var(--az-line-dark);
+  border: 1px solid rgba(222, 192, 132, 0.45);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--az-on-dark);
 }
 
 .btn--ghost:hover {
-  border-color: rgba(255, 255, 255, 0.5);
+  border-color: var(--az-gold-soft);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .btn--outline {
   border: 1px solid var(--az-line);
   color: var(--az-ink);
-  background: transparent;
-}
-
-.btn--outline:hover {
-  border-color: var(--az-ink);
   background: var(--az-white);
 }
 
+.btn--outline:hover {
+  border-color: var(--az-obsidian);
+  background: var(--az-obsidian);
+  color: var(--az-on-dark);
+}
+
 .btn__icon {
-  width: 1rem;
-  height: 1rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  transition: transform 240ms ease;
 }
 
-/* compact pill chip */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.35rem 0.85rem;
-  border: 1px solid var(--az-line);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.7;
-  color: var(--az-ink-soft);
-  background: rgba(255, 255, 255, 0.65);
+.btn:hover .btn__icon {
+  transform: translateX(-3px);
 }
 
-/* round arrow button, used on cards */
+/* round arrow button on Bento & photo cards */
 .arrow-circle {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.45rem;
+  height: 2.45rem;
   border: 1px solid var(--az-line);
   border-radius: 50%;
   color: var(--az-ink);
-  background: rgba(255, 255, 255, 0.9);
+  background: var(--az-white);
+  flex-shrink: 0;
   transition:
-    background-color 250ms ease,
-    color 250ms ease,
-    transform 250ms ease,
-    border-color 250ms ease;
+    background-color 260ms ease,
+    color 260ms ease,
+    transform 260ms ease,
+    border-color 260ms ease;
 }
 
 .arrow-circle svg {
   width: 0.95rem;
   height: 0.95rem;
+}
+
+.arrow-circle--dark-outline {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--az-on-dark);
+  backdrop-filter: blur(6px);
 }
 
 /* ---------- utilities ---------- */
@@ -370,11 +365,11 @@ h1 {
   position: absolute;
   inset-inline-start: 1rem;
   top: -4rem;
-  z-index: 100;
+  z-index: 120;
   padding: 0.75rem 1.25rem;
-  background: var(--az-navy);
+  background: var(--az-obsidian);
   color: var(--az-on-dark);
-  border-radius: var(--radius-btn);
+  border-radius: 10px;
   transition: top 200ms ease;
 }
 
@@ -382,14 +377,14 @@ h1 {
   top: 1rem;
 }
 
-/* ---------- reveal on scroll (opacity/transform only) ---------- */
+/* ---------- reveal on scroll ---------- */
 
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(16px);
   transition:
-    opacity 400ms ease,
-    transform 400ms ease;
+    opacity 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-in {

@@ -4,65 +4,76 @@
       <img
         class="hero__img"
         src="/images/hero.jpg"
-        alt="اسکلت بتنی یک پروژه مسکونی در حال اجرا"
+        alt="نمای ساختمان مسکونی مدرن گروه مهندسی آژند با ترکیب بتن اکسپوز، چوب و شیشه"
         fetchpriority="high"
         decoding="async"
       />
       <div class="hero__shade" aria-hidden="true"></div>
 
-      <div class="hero__top">
-        <span class="hero__chip">گروه مهندسی آژند · طراحی، نظارت، اجرا</span>
+      <div class="hero__body">
+        <div class="hero__copy">
+          <span class="hero__chip">طراحی، نظارت و اجرا</span>
+          <h1 class="hero__title">
+            معماری ماندگار،
+            <br />
+            سازه‌ای مهندسی
+          </h1>
+          <p class="hero__lead">
+            از گودبرداری، اسکلت بتنی و سقف‌های نوین تا اجرای کامل پروژه‌های
+            مسکونی؛ یک تیم مهندسی، یک مسئولیت.
+          </p>
+        </div>
       </div>
 
-      <div class="hero__content">
-        <h1 class="hero__title">
-          سازه‌ای که
-          <br />
-          سال‌ها می‌ماند
-        </h1>
-        <p class="hero__lead">
-          از گودبرداری و اسکلت بتنی تا سقف‌های نوین و تحویل کلید؛ یک تیم، یک
-          مسئولیت.
-        </p>
-      </div>
+      <div class="hero__bottom">
+        <p class="hero__word ltr" aria-hidden="true">AZHAND</p>
 
-      <div class="hero__aside">
-        <span class="hero__aside-title">بررسی پروژه</span>
-        <p class="hero__aside-text">
-          زمین را می‌بینیم، گزینه‌های سازه را توضیح می‌دهیم و برآورد اولیه
-          می‌دهیم.
-        </p>
-        <a class="hero__aside-link" href="#contact">
-          درخواست مشاوره
-          <span class="arrow-circle" aria-hidden="true">
-            <svg viewBox="0 0 16 16" fill="none">
-              <path d="M13 8H4M7.5 4 3.5 8l4 4" stroke="currentColor" stroke-width="1.4" />
-            </svg>
-          </span>
+        <a class="hero__aside" href="#contact" aria-label="برآورد و بررسی پروژه — درخواست مشاوره">
+          <div class="hero__aside-top">
+            <span class="hero__aside-title">برآورد و بررسی پروژه</span>
+            <p class="hero__aside-text">
+              بازدید زمین، تحلیل سیستم سازه و سقف و برآورد دقیق هزینه‌های اجرایی
+            </p>
+          </div>
+          <div class="hero__aside-foot">
+            <span class="hero__aside-cta">درخواست جلسه مشاوره</span>
+            <span class="hero__aside-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+          </div>
         </a>
       </div>
-
-      <p class="hero__word" aria-hidden="true">آژند</p>
     </div>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-block-start: clamp(5.5rem, 8vw, 6.5rem);
+    padding-block: clamp(0.65rem, 1.4vw, 1.15rem) clamp(1rem, 2vw, 1.75rem);
   }
 
   .hero__card {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    min-height: min(86svh, 760px);
-    display: grid;
-    align-content: space-between;
-    padding: clamp(1.5rem, 3vw, 2.75rem);
-    border-radius: 22px;
-    background: var(--az-navy-deep);
+    min-height: min(89svh, 800px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(5.75rem, 9vw, 7.5rem) clamp(1.35rem, 3.2vw, 2.85rem)
+      clamp(1.35rem, 2.8vw, 2.35rem);
+    border-radius: var(--radius-hero);
+    background: var(--az-obsidian-deep);
     color: var(--az-on-dark);
+    box-shadow: 0 24px 60px rgba(8, 19, 17, 0.16);
   }
 
   .hero__img {
@@ -72,150 +83,205 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 32% 55%;
-    filter: saturate(0.55) contrast(1.03) brightness(0.95);
+    object-position: center 42%;
   }
 
+  /* Warm architectural twilight shading — preserves golden wood & concrete warmth */
   .hero__shade {
     position: absolute;
     inset: 0;
     z-index: -1;
     background:
-      linear-gradient(to left, rgba(10, 18, 32, 0.86) 0%, rgba(10, 18, 32, 0.5) 48%, rgba(10, 18, 32, 0.22) 100%),
-      linear-gradient(to top, rgba(10, 18, 32, 0.85) 0%, rgba(10, 18, 32, 0) 55%);
+      linear-gradient(
+        to bottom,
+        rgba(8, 19, 17, 0.66) 0%,
+        rgba(14, 31, 28, 0.18) 26%,
+        rgba(14, 31, 28, 0.24) 62%,
+        rgba(8, 19, 17, 0.82) 100%
+      ),
+      linear-gradient(
+        to left,
+        rgba(8, 19, 17, 0.72) 0%,
+        rgba(14, 31, 28, 0.34) 48%,
+        rgba(14, 31, 28, 0.08) 100%
+      );
   }
 
-  .hero__top {
+  .hero__body {
     display: flex;
     justify-content: flex-start;
+    margin-block: auto;
+    padding-block: clamp(1.5rem, 4vh, 3rem);
+  }
+
+  .hero__copy {
+    max-width: 34rem;
   }
 
   .hero__chip {
-    display: inline-block;
-    padding: 0.4rem 0.9rem;
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 1rem;
+    margin-bottom: 1.15rem;
     border-radius: 999px;
-    font-size: 0.75rem;
-    line-height: 1.7;
-    color: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(6px);
-  }
-
-  .hero__content {
-    max-width: 34rem;
-    margin-block-start: auto;
-    padding-block: clamp(2rem, 6vh, 4rem) clamp(1rem, 3vh, 2rem);
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    backdrop-filter: blur(10px);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .hero__title {
-    color: var(--az-on-dark);
-    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-    line-height: 1.28;
-    font-weight: 700;
-    letter-spacing: 0;
+    color: #ffffff;
+    font-size: clamp(2.45rem, 5.1vw, 4.45rem);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    text-shadow: 0 8px 28px rgba(8, 19, 17, 0.32);
   }
 
   .hero__lead {
     max-width: 40ch;
-    margin-block-start: 1.25rem;
-    font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
-    line-height: 1.95;
-    color: rgba(245, 242, 236, 0.78);
+    margin-top: 1.1rem;
+    font-size: clamp(0.9375rem, 1.15vw, 1.05rem);
+    line-height: 1.9;
+    color: rgba(246, 243, 236, 0.84);
   }
 
-  /* glass card, bottom-left like the reference */
-  .hero__aside {
-    position: absolute;
-    z-index: 3;
-    inset-inline-end: clamp(1.5rem, 3vw, 2.75rem);
-    inset-block-end: clamp(2rem, 5vh, 3.25rem);
-    width: min(21rem, 38%);
-    padding: 1.25rem 1.35rem 1.1rem;
-    border-radius: var(--radius-card);
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(10px);
-    color: var(--az-ink);
-    box-shadow: 0 18px 40px rgba(6, 12, 22, 0.28);
-  }
-
-  .hero__aside-title {
-    font-size: 0.9375rem;
-    font-weight: 700;
-  }
-
-  .hero__aside-text {
-    margin-block: 0.4rem 0.9rem;
-    font-size: 0.8125rem;
-    line-height: 1.8;
-    color: var(--az-ink-soft);
-  }
-
-  .hero__aside-link {
+  /* Bottom row: monumental AZHAND display word + floating white consultation card */
+  .hero__bottom {
+    position: relative;
+    z-index: 2;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 1rem;
-    padding-block-start: 0.85rem;
-    border-top: 1px solid var(--az-line);
-    font-size: 0.875rem;
-    font-weight: 600;
-  }
-
-  .hero__aside-link .arrow-circle {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-color: var(--az-navy);
-    background: var(--az-navy);
-    color: var(--az-on-dark);
-  }
-
-  .hero__aside-link:hover .arrow-circle {
-    background: var(--az-navy-deep);
+    gap: 1.5rem;
   }
 
   .hero__word {
-    position: absolute;
-    z-index: 1;
-    inset-inline-end: clamp(1rem, 3vw, 2.5rem);
-    inset-block-end: -2rem;
-    font-family: var(--font-display);
-    font-size: clamp(5rem, 13vw, 11rem);
-    font-weight: 800;
-    line-height: 1;
-    letter-spacing: 0;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+    font-family: var(--font-latin);
+    font-size: clamp(3.6rem, 10.6vw, 9.25rem);
+    font-weight: 200;
+    line-height: 0.82;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.92);
+    user-select: none;
     pointer-events: none;
+    margin-inline-end: auto;
   }
 
-  @media (max-width: 900px) {
+  .hero__aside {
+    flex-shrink: 0;
+    width: min(20.5rem, 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.3rem 1.4rem 1.15rem;
+    border-radius: var(--radius-card);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(12px);
+    color: var(--az-ink);
+    box-shadow: 0 20px 44px rgba(6, 14, 12, 0.32);
+    transition: transform 280ms ease, box-shadow 280ms ease;
+  }
+
+  .hero__aside:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 26px 52px rgba(6, 14, 12, 0.4);
+  }
+
+  .hero__aside-title {
+    display: block;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--az-ink);
+  }
+
+  .hero__aside-text {
+    margin-top: 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+    color: var(--az-ink-soft);
+  }
+
+  .hero__aside-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--az-line);
+  }
+
+  .hero__aside-cta {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    color: var(--az-obsidian);
+  }
+
+  .hero__aside-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.15rem;
+    height: 2.15rem;
+    border-radius: 50%;
+    background: var(--az-obsidian);
+    color: var(--az-on-dark);
+    transition: background-color 240ms ease, transform 240ms ease;
+  }
+
+  .hero__aside-arrow svg {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .hero__aside:hover .hero__aside-arrow {
+    background: var(--az-gold);
+    color: var(--az-obsidian-deep);
+    transform: translateX(-3px);
+  }
+
+  @media (max-width: 960px) {
     .hero__card {
-      min-height: min(80svh, 660px);
+      min-height: min(84svh, 720px);
+    }
+
+    .hero__bottom {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1.15rem;
+    }
+
+    .hero__word {
+      font-size: clamp(3.1rem, 15vw, 5.8rem);
+      opacity: 0.75;
     }
 
     .hero__aside {
-      position: static;
       width: 100%;
-      margin-block-start: 1rem;
-      box-shadow: none;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .hero {
+      padding-block-start: 0.5rem;
+    }
+
+    .hero__card {
+      padding-inline: 1.1rem;
+      border-radius: 20px;
     }
 
     .hero__aside-text {
       display: none;
     }
 
-    .hero__aside-link {
+    .hero__aside-foot {
+      padding-top: 0;
       border-top: 0;
-      padding-block-start: 0;
-    }
-
-    .hero__content {
-      padding-block-end: 1.25rem;
-    }
-
-    .hero__word {
-      font-size: clamp(4rem, 22vw, 7rem);
-      inset-block-end: -0.75rem;
     }
   }
 </style>

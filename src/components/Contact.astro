@@ -1,20 +1,21 @@
 ---
 const phones = [
-  { label: "۰۹۱۲-۱۰۹۶۲۰۷", raw: "09121096207" },
-  { label: "۰۹۱۲-۳۰۴۸۵۹۳", raw: "09123048593" },
-  { label: "۰۹۳۶-۵۲۴۰۰۱۰", raw: "09365240010" },
+  { label: "۰۹۱۲-۱۰۹۶۲۰۷", raw: "09121096207", badge: "خط اصلی · واتساپ و تلگرام" },
+  { label: "۰۹۱۲-۳۰۴۸۵۹۳", raw: "09123048593", badge: "تماس مستقیم و مشاوره فنی" },
+  { label: "۰۹۳۶-۵۲۴۰۰۱۰", raw: "09365240010", badge: "هماهنگی بازدید پروژه" },
 ];
 ---
 
-<section class="section contact" id="contact">
+<section class="section section--tight-top contact" id="contact">
   <div class="wrap">
     <div class="contact__panel">
       <div class="contact__copy reveal">
-        <span class="eyebrow contact__eyebrow">شروع همکاری</span>
-        <h2 class="h2 contact__title">پروژه‌تان را با یک گفت‌وگو شروع کنیم</h2>
+        <span class="eyebrow contact__eyebrow">شروع همکاری با مهندس ابراهیمی</span>
+        <h2 class="h2 contact__title">پروژه‌تان را با یک گفت‌وگوی مهندسی شروع کنیم</h2>
         <p class="contact__text">
-          برای بررسی زمین، برآورد هزینه یا انتخاب سیستم سقف با ما تماس بگیرید. یک
-          جلسه کوتاه برای شناخت پروژه کافی است.
+          برای بازدید زمین، انتخاب سیستم سقف (وافل، یوبوت، کوبیاکس، تیرچه) یا
+          برآورد هزینه اجرای اسکلت و ساختمان مسکونی با گروه مهندسی آژند در تماس
+          باشید.
         </p>
 
         <div class="contact__actions">
@@ -23,11 +24,11 @@ const phones = [
               <path
                 d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 4.5 5.5a2 2 0 0 1 2-2Z"
                 stroke="currentColor"
-                stroke-width="1.4"
+                stroke-width="1.5"
                 stroke-linejoin="round"
               />
             </svg>
-            تماس مستقیم
+            تماس مستقیم با آژند
           </a>
           <a
             class="btn btn--ghost"
@@ -35,7 +36,7 @@ const phones = [
             target="_blank"
             rel="noopener"
           >
-            پیام در واتساپ
+            ارسال نقشه در واتساپ
           </a>
         </div>
       </div>
@@ -45,10 +46,19 @@ const phones = [
           phones.map((phone) => (
             <li>
               <a class="phone-row" href={`tel:+98${phone.raw.slice(1)}`}>
-                <span class="phone-row__num ltr">{phone.label}</span>
-                <span class="phone-row__icon arrow-circle" aria-hidden="true">
+                <div class="phone-row__info">
+                  <span class="phone-row__num ltr">{phone.label}</span>
+                  <span class="phone-row__badge">{phone.badge}</span>
+                </div>
+                <span class="phone-row__icon arrow-circle arrow-circle--dark-outline" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none">
-                    <path d="M13 8H4M7.5 4 3.5 8l4 4" stroke="currentColor" stroke-width="1.4" />
+                    <path
+                      d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   </svg>
                 </span>
               </a>
@@ -56,7 +66,7 @@ const phones = [
           ))
         }
         <li class="contact__note">
-          پاسخ‌گویی: شنبه تا پنجشنبه، ۹ تا ۱۸ — واتساپ و تلگرام با همین شماره‌ها
+          پاسخ‌گویی: شنبه تا پنجشنبه، ساعت ۹ تا ۱۹ — امکان ارسال نقشه‌ها در واتساپ و تلگرام
         </li>
       </ul>
     </div>
@@ -64,23 +74,25 @@ const phones = [
 </section>
 
 <style>
-  .contact {
-    padding-block-start: 0;
-  }
-
   .contact__panel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
+    grid-template-columns: 1.08fr 0.92fr;
     gap: clamp(2rem, 5vw, 4.5rem);
     align-items: center;
-    padding: clamp(1.75rem, 4vw, 3.5rem);
-    border-radius: 22px;
-    background: var(--az-navy);
+    padding: clamp(2rem, 4.5vw, 3.75rem);
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(circle at 88% 92%, rgba(198, 161, 91, 0.24) 0%, rgba(198, 161, 91, 0) 55%),
+      linear-gradient(145deg, var(--az-obsidian) 0%, var(--az-obsidian-deep) 100%);
     color: var(--az-on-dark);
+    box-shadow: 0 24px 56px rgba(8, 19, 17, 0.16);
   }
 
   .contact__eyebrow {
-    color: rgba(245, 242, 236, 0.7);
+    color: var(--az-gold-soft);
   }
 
   .contact__eyebrow::before {
@@ -88,22 +100,22 @@ const phones = [
   }
 
   .contact__title {
-    color: var(--az-on-dark);
+    color: #ffffff;
     max-width: 26ch;
   }
 
   .contact__text {
     margin-block: 1.1rem 2rem;
-    max-width: 44ch;
+    max-width: 46ch;
     font-size: 0.9375rem;
     line-height: 1.95;
-    color: rgba(245, 242, 236, 0.72);
+    color: rgba(246, 243, 236, 0.78);
   }
 
   .contact__actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
 
   .contact__cards {
@@ -115,43 +127,48 @@ const phones = [
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding-block: 0.85rem;
+    padding-block: 1rem;
     border-bottom: 1px solid var(--az-line-dark);
+    transition: padding-inline-start 220ms ease;
   }
 
   .contact__cards li:first-child .phone-row {
     border-top: 1px solid var(--az-line-dark);
   }
 
-  .phone-row__num {
-    font-size: 1.0625rem;
-    font-weight: 500;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
+  .phone-row__info {
+    display: grid;
+    gap: 0.15rem;
   }
 
-  .phone-row__icon {
-    width: 2.1rem;
-    height: 2.1rem;
-    border-color: rgba(255, 255, 255, 0.24);
-    background: transparent;
-    color: var(--az-gold-soft);
+  .phone-row__num {
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.03em;
+    color: #ffffff;
+  }
+
+  .phone-row__badge {
+    font-size: 0.75rem;
+    color: rgba(246, 243, 236, 0.62);
   }
 
   .phone-row:hover .phone-row__icon {
     background: var(--az-gold);
     border-color: var(--az-gold);
-    color: var(--az-navy-deep);
+    color: var(--az-obsidian-deep);
+    transform: translateX(-3px);
   }
 
   .contact__note {
-    padding-block-start: 1rem;
+    padding-top: 1rem;
     font-size: 0.75rem;
     line-height: 1.9;
-    color: rgba(245, 242, 236, 0.6);
+    color: rgba(246, 243, 236, 0.6);
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 920px) {
     .contact__panel {
       grid-template-columns: 1fr;
     }

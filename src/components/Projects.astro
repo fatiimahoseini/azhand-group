@@ -12,25 +12,25 @@ const projects = [
     img: "/images/project-2.jpg",
     title: "برج مسکونی نیلوفر",
     place: "تهران، ولنجک",
-    spec: "اسکلت بتنی · سقف تیرچه",
+    spec: "طراحی، نظارت و اجرا · سقف دال",
     size: "۸,۴۰۰ مترمربع",
-    year: "۱۴۰۱",
-  },
-  {
-    img: "/images/project-3.jpg",
-    title: "گودبرداری پروژه عظیمیه",
-    place: "کرج، عظیمیه",
-    spec: "گودبرداری · سازه نگهبان",
-    size: "۳,۱۰۰ مترمربع",
     year: "۱۴۰۳",
   },
   {
     img: "/images/project-4.jpg",
-    title: "خانه ویلایی ارغوان",
+    title: "ویلای مدرن ارغوان",
     place: "لواسان",
-    spec: "اسکلت بتنی · سقف وافل",
+    spec: "بتن اکسپوز · سقف وافل دهانه‌بلند",
     size: "۹۶۰ مترمربع",
-    year: "۱۴۰۰",
+    year: "۱۴۰۲",
+  },
+  {
+    img: "/images/project-3.jpg",
+    title: "پروژه گودبرداری عظیمیه",
+    place: "کرج، عظیمیه",
+    spec: "گودبرداری عمیق · سازه نگهبان",
+    size: "۳,۱۰۰ مترمربع",
+    year: "۱۴۰۳",
   },
 ];
 ---
@@ -39,11 +39,12 @@ const projects = [
   <div class="wrap">
     <div class="head">
       <div class="head__title">
-        <span class="eyebrow">نمونه کارها</span>
-        <h2 class="h2">پروژه‌هایی که ساخته‌ایم</h2>
+        <span class="eyebrow">پروژه‌های شاخص</span>
+        <h2 class="h2">نمونه‌ای از سازه‌ها و ساختمان‌های اجراشده</h2>
       </div>
       <p class="caption head__side">
-        چند نمونه از پروژه‌های مسکونی آژند در تهران و حومه.
+        گزیده‌ای از پروژه‌های مسکونی، ویلایی و سازه‌ای گروه مهندسی آژند در تهران
+        و حومه.
       </p>
     </div>
 
@@ -51,25 +52,34 @@ const projects = [
       {
         projects.map((p) => (
           <li class="project reveal">
-            <a class="project__link" href="#contact" aria-label={`${p.title} — درخواست اطلاعات`}>
-              <span class="project__frame">
+            <a class="project__card" href="#contact" aria-label={`${p.title} — دریافت جزئیات فنی`}>
+              <div class="project__frame">
                 <img src={p.img} alt={`${p.title}، ${p.place}`} loading="lazy" decoding="async" />
+                <span class="project__badge">{p.year}</span>
                 <span class="project__arrow arrow-circle" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none">
-                    <path d="M3 8h9M8.5 4 13 8l-4.5 4" stroke="currentColor" stroke-width="1.4" />
+                    <path
+                      d="M12.5 8H3.5M7 4.5 3.5 8 7 11.5"
+                      stroke="currentColor"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
                   </svg>
                 </span>
-              </span>
-              <span class="project__body">
-                <span class="project__row">
-                  <span class="h3 project__title">{p.title}</span>
-                  <span class="project__year ltr">{p.year}</span>
-                </span>
-                <span class="project__meta">
-                  {p.place} — {p.spec}
-                </span>
-                <span class="project__size">{p.size}</span>
-              </span>
+              </div>
+
+              <div class="project__body">
+                <div class="project__row">
+                  <h3 class="h3 project__title">{p.title}</h3>
+                  <span class="project__size">{p.size}</span>
+                </div>
+                <p class="project__meta">
+                  <span>{p.place}</span>
+                  <span class="project__sep" aria-hidden="true">·</span>
+                  <span>{p.spec}</span>
+                </p>
+              </div>
             </a>
           </li>
         ))
@@ -79,60 +89,68 @@ const projects = [
 </section>
 
 <style>
-  .projects {
-    background: var(--az-white);
-  }
-
   .projects__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(1.25rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 1.75rem);
+    gap: clamp(1.5rem, 3vw, 2.35rem) clamp(1.1rem, 2.2vw, 1.65rem);
   }
 
-  .project__link {
+  .project__card {
     display: grid;
-    gap: 0.9rem;
+    gap: 1rem;
   }
 
   .project__frame {
     position: relative;
-    display: block;
     overflow: hidden;
-    background: var(--az-paper-2);
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-media);
+    aspect-ratio: 16 / 11;
+    border-radius: var(--radius-card);
+    background: var(--az-stone);
   }
 
   .project__frame img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: saturate(0.72);
-    transition: transform 400ms ease, filter 400ms ease;
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .project__badge {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    background: rgba(14, 31, 28, 0.72);
+    backdrop-filter: blur(8px);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--az-on-dark);
   }
 
   .project__arrow {
     position: absolute;
-    inset-block-start: 0.9rem;
-    inset-inline-start: 0.9rem;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: opacity 250ms ease, transform 250ms ease;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    background: rgba(255, 255, 255, 0.94);
+    border-color: transparent;
+    box-shadow: 0 8px 24px rgba(8, 19, 17, 0.18);
   }
 
-  .project__link:hover .project__frame img {
-    transform: scale(1.04);
-    filter: saturate(0.95);
+  .project__card:hover .project__frame img {
+    transform: scale(1.045);
   }
 
-  .project__link:hover .project__arrow {
-    opacity: 1;
-    transform: none;
+  .project__card:hover .project__arrow {
+    background: var(--az-obsidian);
+    color: var(--az-on-dark);
+    transform: translateX(-3px);
   }
 
   .project__body {
     display: grid;
-    gap: 0.2rem;
+    gap: 0.3rem;
+    padding-inline: 0.2rem;
   }
 
   .project__row {
@@ -143,26 +161,34 @@ const projects = [
   }
 
   .project__title {
-    font-size: 1.0625rem;
-  }
-
-  .project__year {
-    font-size: 0.75rem;
-    color: var(--az-ink-soft);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .project__meta {
-    font-size: 0.8125rem;
-    color: var(--az-ink-soft);
+    font-size: 1.125rem;
   }
 
   .project__size {
-    font-size: 0.75rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.18rem 0.65rem;
+    border-radius: 999px;
+    background: var(--az-warm-tint);
+    border: 1px solid var(--az-line);
     color: var(--az-ink-soft);
   }
 
-  @media (max-width: 640px) {
+  .project__meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.85rem;
+    color: var(--az-ink-soft);
+  }
+
+  .project__sep {
+    color: var(--az-gold);
+    font-weight: 700;
+  }
+
+  @media (max-width: 720px) {
     .projects__grid {
       grid-template-columns: 1fr;
     }
